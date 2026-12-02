@@ -1,0 +1,98 @@
+﻿Version 4.1
+Se agrega correcion en mapeo tabla tender para los medios de pago Nota de Credito
+Control de montos al remover un cliente en la NC
+Ajuste para evitar cambios en cantidades originales en recepciones
+
+Version 4.0 + IZIPAY (18-11-2026)
+Se integra IZIPAY (reemplaza a Niubiz en la pantalla de pago). Ver LEEME_IZIPAY.txt
+
+Version 4.0
+se pasa ticket de regalo
+
+Version 3.2 
+Version licencia
+Eliminacion Doble huella
+Logs Completos
+
+Version 2.9 (20-07-2026)
+Deposito con decimales
+
+Version 2.8 (28-05-2026)
+Cambio de Api key google
+
+Version 2.7 (20-05-2026)
+Correccion recepciones con discrepancias post validación
+
+Version 2.6 (21-04-2026)
+Guardado de usuario que ingreso coordenadas
+Cambio a fecha actual en facturas para GD
+
+Version 2.5 (14-04-2026)
+Cambio de validación y guardado de recepcion de lista cacheada a consulta de bbdd
+
+Version 2.4 (25-03-2026)
+1.- Se encriptan los usuarios de las api
+2.- Se habilita opcion de busqueda de documentos de tiendas inactivas
+3.- Se bloquea el campo origen qty en recepciones 
+4.- Se setea el tiempo máximo de ejecucion de php en 5 minutos
+5.- Cambio max largo de nombre para empresa
+
+Version 2.3 17-02-2026
+-Correccion pago de cancelacion manual llamando a pinpad
+
+Version 2.2. 06-02-2026
+-Agregada validación de version del webclient al pagar
+
+Version 2.1 28-01-2026
+- Agregados logs para recepciones / devoluciones
+
+Version 2.0 15-01-2026
+- Nuevo modal de reenvio sovos
+- Validaciones de documentos pendientes
+- seteo de tipo de documento pasaporte en ventas tax free
+
+
+Version 1.9 05-12-2025
+- Correccion cantidades facturación de gd
+
+Version 1.8 01-12-2025
+- Agregada validación hq cuando no se encuentran datos de referencia antes de la factura
+
+Version 1.7 27-11-2025
+- Asignacion de info2 a 1 cuando viene como 'PN'
+
+Version 1.6 14-11-2025
+- Correccion RPRO9 NC
+- Correccion Medio de pago nuevo PowerPay,
+- Correccion Trama GD
+
+Version 1.5 03-11-2025
+-Primera versión a producción
+
+Version 1.4 09-08-2025
+- Busqueda RPRO9 cuando no tiene cliente
+
+Version 1.3 06-08-2025
+- Se habilitan los campos de dirección cuando no encuentra todos
+- Se agrega busqueda de rpro9 para arca
+
+Version 1.2 05-08-2025
+- Se cambia integración a ARCA para pasar de python local al WebApi en C#
+- Se corrige el campo tracking_no para que permita ingreso del guion
+- Se corrige cambio en efectivo para el caso de las ventas
+- Se agrega el numero de tienda en la buesqueda de documentos de Rpro9
+- 
+
+Version 1.1 04-08-2025
+- Se carga el parameto instalación en el reporte X
+- Se agrega validación de monto al cerrar la caja
+- Cambios en los textos de Tomar por Pagar
+- Eliminacion del campo nombre de tarjeta en tarjetas bancarias integradas
+- Solo permite efectivo en ventas
+- Se agrega busqueda de documento por tracking en devoluciones 
+
+Version 1 01-08-2025
+- Cambio inicial dia viernes
+
+Versión 0 Argentina 28-05-2025
+- Se copia proyecto de Colombia

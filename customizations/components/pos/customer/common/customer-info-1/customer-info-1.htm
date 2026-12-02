@@ -1,0 +1,60 @@
+<div class="row form-group">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="col-xs-12"  ng-controller="ValidarClienteCtrl">
+    <label id="info1Label2" class="control-label" ng-init="cambiarDNI()">DNI</label>
+    <input id="info1" name="info1" maxlength="20" type="text" class="form-control" data-permission="{{field.perm2customerseditinfomarkfields}}" ng-required="field.required" ng-model="field.service.active.info1" ng-blur="FormatearInfo1()">
+  </div>
+
+  <div class="col-xs-6"  ng-controller="ValidarClienteCtrl">
+    <label id="generoLabel" class="control-label" ng-init="cargarDatos()">Genero:</label>
+    <select name="generoEdit" class="form-control" ng-disabled="false" data-permission="{{field.perm2customerseditinfomarkfields}}" ng-model="field.service.active.udf1clob">
+        <option value="Hombre" >Hombre</option>
+        <option value="Mujer" >Mujer</option>
+        <option value="Otro" >Otro</option>
+      </select>
+  </div>
+
+  <div class="col-xs-6" ng-controller="ValidarClienteCtrl">
+    <label id="edadLabel" class="control-label">Edad</label>
+    <select tabindex="8"
+            style="margin-top: 5px; height: 30px;"
+            class="form-control"
+            ng-model="field.service.active.udf2clob">
+      <option value="">Seleccione una edad</option>
+      <option value="18-19">18 - 19</option>
+      <option value="20-24">20 - 24</option>
+      <option value="25-29">25 - 29</option>
+      <option value="30-34">30 - 34</option>
+      <option value="35-39">35 - 39</option>
+      <option value="40-44">40 - 44</option>
+      <option value="45-49">45 - 49</option>
+      <option value="50-54">50 - 54</option>
+      <option value="55-59">55 - 59</option>
+      <option value="60-64">60 - 64</option>
+      <option value="65-69">65 - 69</option>
+      <option value="70-74">70 - 74</option>
+      <option value="75-79">75 - 79</option>
+      <option value="80-84">80 - 84</option>
+      <option value="85-89">85 - 89</option>
+      <option value="90-94">90 - 94</option>
+      <option value="95-100">95 - 100</option>
+    </select>
+  </div>
+
+  <div class="col-xs-12" ng-controller="ValidarClienteCtrl">
+    <label id="fechaLabel" class="control-label">Fecha de nacimiento</label>
+    <input tabindex="8" style="margin-top: 5px; height: 30px;" 
+      type="date" id="fecha_nacimiento" name="fecha_nacimiento"
+      placeholder="dd/mm/aaaa" class="form-control" ng-model="fechaNacimiento" ng-blur="guardarFecha()"/>
+  </div>
+
+
+</div>

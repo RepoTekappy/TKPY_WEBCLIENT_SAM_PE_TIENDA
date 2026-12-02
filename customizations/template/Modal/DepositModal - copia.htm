@@ -1,0 +1,102 @@
+
+
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body" >
+  <p>{{modalOptions.bodyText1}}</p>
+  <table >
+	<tr>
+        <td align=right><strong>Banco :&nbsp;</strong>
+        </td>
+        <td>
+          <select required="required" class="form-control" id="banco"
+													name="banco" ng-model="BankName">
+													<option value='Bancolombia'>Bancolombia</option>
+<option value='Davivienda'>Davivienda</option>
+<option value='Banco de Bogotá'>Banco de Bogotá</option>
+<option value='BBVA'>BBVA</option>
+<option value='Banco de Occidente'>Banco de Occidente</option>
+<option value='GNB Sudameris'>GNB Sudameris</option>
+<option value='Colpatria'>Colpatria</option>
+<option value='Banco Agrario'>Banco Agrario</option>
+<option value='Banco Itaú'>Banco Itaú</option>
+<option value='Banco Popular'>Banco Popular</option>
+<option value='Banco Caja Social'>Banco Caja Social</option>
+<option value='Banco AV Villas'>Banco AV Villas</option>
+<option value='Bancoldex'>Bancoldex</option>
+<option value='Banco Santander'>Banco Santander</option>
+<option value='Banco Falabella'>Banco Falabella</option>
+<option value='JP Morgan Chase'>JP Morgan Chase</option>
+<option value='Bancoomeva'>Bancoomeva</option>
+<option value='Banco Finandina'>Banco Finandina</option>
+<option value='Banco Serfinanza'>Banco Serfinanza</option>
+<option value='Banco Mundo Mujer'>Banco Mundo Mujer</option>
+<option value='Banco Pichincha'>Banco Pichincha</option>
+<option value='Banco W'>Banco W</option>
+<option value='Bancamía'>Bancamía</option>
+<option value='MiBanco'>MiBanco</option>
+<option value='Ban100'>Ban100</option>
+<option value='Banco Coopcentral'>Banco Coopcentral</option>
+<option value='Banco Unión'>Banco Unión</option>
+
+												</select>
+          
+        &nbsp;
+        </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Nro de Depósito :&nbsp;</strong><br>
+        </td>
+        <td><input type="text"  width="130"  ng-model="DepositoNro" maxlength="30" size="35" required/><br>
+        </td>
+      </tr>
+      
+	  <tr>
+        <td align=right><strong>Cuenta :&nbsp;</strong><br>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Cuenta" maxlength="30" size="35" required /><br>
+        </td>
+      </tr>
+	  <tr>
+        <td align=right><strong>Sucursal :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Sucursal" maxlength="30" size="35" required/><br>
+        </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Monto :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130" id="Monto" ng-model="Monto" maxlength="30" size="35"  required/><br>
+        </td>
+      </tr>
+	  <tr>
+        <td align=right><strong>Observación :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Observacion" maxlength="30" size="35"/><br>
+        </td>
+      </tr>
+	  
+      <tr><td></td><td ><font color="red"><div ng-bind-html="formattedMessage"><p>{{modalOptions.errorValidacion}}</p></div></font></td></tr>
+ </table>
+ 
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button class="btn btn-primary" 
+          data-ng-click="modalOptions.ok(DepositoNro,BankName,Cuenta,Sucursal,Monto,Observacion);">{{modalOptions.actionButtonText}}</button>
+</div>
+
+<script>
+const montoInput = document.getElementById('Monto');
+
+montoInput.addEventListener('blur', function() {
+  const monto = parseFloat(this.value); // Obtener el valor numérico del campo de entrada
+
+  if (!isNaN(monto)) { // Verificar si es un número válido
+    this.value = monto.toLocaleString('es-CL', { style: 'currency', currency: 'CLP' });
+  }
+});
+
+</script>

@@ -1,0 +1,83 @@
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+
+<div class="modal-body" ng-controller="ManualModalCtrl">
+
+  <!-- Overlay de carga -->
+  <div ng-show="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Generando trama...</p>
+  </div>
+
+  <div ng-show="modalOptions.loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Generando trama...</p>
+  </div>
+
+  <style>
+  .loading-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    z-index: 9999;
+  }
+
+  .spinner {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #3498db;
+    border-radius: 50%;
+    width: 50px; height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  </style>
+
+  <p>{{modalOptions.bodyText1}}</p> 
+
+  <div class="form-group">
+    <label for="folio">Folio:</label>
+    <input type="text" id="folio" ng-model="folio" class="form-control" disabled/>
+  </div>
+  <div class="form-group">
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha" ng-model="fecha" class="form-control"/>
+  </div>
+
+  <div class="form-group">
+    <button type="button"
+            class="btn btn-success btn-block"
+            ng-click="generaTrama()">
+      Generar
+    </button>
+  </div>
+
+  <div class="form-group">
+    <label for="resultado">Trama generada:</label>
+    <textarea id="resultado"
+              ng-model="resultado" 
+              class="form-control"
+              rows="6"
+              placeholder="Aquí se mostrará el resultado...">
+    </textarea>
+  </div>
+
+  
+
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button id="continuarBtn" class="btn btn-primary"
+          data-ng-click="modalOptions.ok();">{{modalOptions.actionButtonText}}</button>
+</div>

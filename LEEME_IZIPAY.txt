@@ -1,0 +1,55 @@
+IZIPAY para WebClient 4.0 - Samsonite Peru
+==========================================
+Origen: WebClient con Izipay (base 2.9). Se llevaron a la 4.0 SOLO los cambios de Izipay; todo lo demas de
+la 4.0 (log de ventas, guarda Ticket Regalo, cierre de caja, etc.) queda igual.
+Verificado: MetodoPagoCtrl.js, side-buttons-partial.htm y api-tekappy/Api.php de la version Izipay son
+exactamente los de la 4.0 + los cambios de Izipay (no se pierde nada de la 4.0). php -l y JS sin errores.
+
+IMPORTANTE: IZIPAY REEMPLAZA A NIUBIZ EN LA PANTALLA DE PAGO
+  - El pago con tarjeta (MetodoPagoCtrl) llama a getIzipayPayment en vez de getNiubizPayment.
+  - La anulacion automatica solo acepta pagos IZIPAY (eftdata1 = "IZIPAY:604" o "IZIPAY:840").
+    Pagos Niubiz anteriores se deben anular con Niubiz (el sistema avisa: "Anulelo con su proveedor original").
+  - Las funciones Niubiz siguen en Api.php pero la pantalla ya no las usa.
+
+ARCHIVOS (copiar en la raiz del WebClient 4.0 respetando carpetas; respaldar antes los que se reemplazan)
+  NUEVOS
+    plugins/izipay/izipay.js        modulo 'prism.izipay': intento de pago con request_id (evita doble cobro),
+                                    anulacion con PINPAD, impresion de voucher, menu de administracion.
+    plugins/izipay/admin.htm        ventana "Administracion IZIPAY" (reimpresion, reimpresion de lote, cierre de
+                                    lote en 3 pasos, reportes, BIN, test).
+    plugins/izipay/DCCOK.BMP        logo Visa DCC para el voucher.
+    api-tekappy/printing/IzipayPrinter.cs + Print-Izipay.ps1   impresion del voucher en la impresora Windows.
+  REEMPLAZAN
+    api-tekappy/Api.php             4.0 + 28 funciones Izipay, propiedades de impresion/log, bloqueo de las
+                                    funciones internas izipay* desde la URL, getDatosTenderRef con EFTDATA1 y TENDER_SID.
+    plugins/ENIAC/METODOSPAGO/Controllers/MetodoPagoCtrl.js   pago y anulacion con Izipay.
+    views/default/side-buttons-partial.htm   agrega el boton "Administracion IZIPAY" en el menu lateral
+                                    (es un archivo del core de Prism: al actualizar Prism hay que volver a aplicarlo).
+    customizations.html             agrega izipay.js al inicio y cambia la version de MetodoPagoCtrl.js (fuerza recarga).
+    customizations.js               var dependencies = ['prism.izipay'];
+  Sin cambios en base de datos.
+
+CONFIGURACION DEL SERVIDOR (api-tekappy/Api.php)
+  - Impresora: $_izipayPrinterName = 'EPSON-impresora' (nombre exacto en Windows de la caja; vacio = predeterminada).
+    Papel: $_izipayPaperWidthMm = 80 (58 si corresponde).
+  - Logs: C:/ProgramData/Prism/Izipay/logs (o variable IZIPAY_LOG_DIR). Dar permiso de escritura al usuario de PHP.
+  - API Izipay: IZIPAY_BASE_URL (por defecto http://127.0.0.1:9090/API_PPAD), IZIPAY_USUARIO, IZIPAY_PASSWORD,
+    IZIPAY_MONEDA (604 soles), IZIPAY_CAPTURE_BIN, IZIPAY_STATE_DIR, o archivo IZIPAY_CONFIG_FILE.
+    Revisar que la configuracion sea la misma que en la tienda donde ya funciona la version Izipay.
+  - PHP 7+ (random_bytes) y PowerShell en la caja (impresion).
+
+ORDEN
+  1. Respaldar Api.php, MetodoPagoCtrl.js, side-buttons-partial.htm, customizations.html y customizations.js.
+  2. Copiar los archivos nuevos y los reemplazos.
+  3. Ctrl+F5 en la caja. En el menu lateral debe aparecer "Administracion IZIPAY".
+
+PRUEBAS EN QA (obligatorio, son pagos con tarjeta)
+  A. Venta con tarjeta (credito y debito) -> aprobada en PINPAD, pago registrado, voucher impreso.
+  B. Pago rechazado / cancelado en PINPAD -> no se registra pago.
+  C. Corte de red o cierre de la ventana durante el pago -> al reintentar, Izipay devuelve el pago anterior
+     (aviso "IZIPAY devolvio un pago anterior...") y NO cobra dos veces.
+  D. Anular un pago Izipay de la venta (antes de cerrar) y una NC con anulacion automatica.
+  E. Intentar anular un pago Niubiz antiguo -> debe avisar que se anule con el proveedor original.
+  F. Administracion IZIPAY: reimpresion, reporte de totales, cierre de lote (3 pasos).
+  G. Venta con QR y con Visa DCC (logo en el voucher).
+  Revisar ademas el log de ventas y C:/ProgramData/Prism/Izipay/logs.

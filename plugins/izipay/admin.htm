@@ -1,0 +1,25 @@
+<div class="modal-header"><h3 class="modal-title">Administración IZIPAY</h3></div>
+<div class="modal-body">
+  <form name="izipayForm" ng-submit="run()">
+    <fieldset ng-disabled="busy || closeStage > 0">
+      <label for="izipayOperation">Operación</label>
+      <select id="izipayOperation" class="form-control" ng-model="operation" ng-options="op as op.label for op in operations"></select>
+      <div ng-if="operation.id === 'Reimpresion'">
+        <label for="izipayReference">Referencia de compra</label>
+        <input id="izipayReference" class="form-control" ng-model="form.vouNo" required ng-pattern="/^[0-9]{1,6}$/" maxlength="6">
+      </div>
+      <div ng-if="operation.id === 'ReimpresionLote'">
+        <label for="izipayBatch">Número de lote (vacío: lote actual)</label>
+        <input id="izipayBatch" class="form-control" ng-model="form.lote" ng-pattern="/^[0-9]{1,4}$/" maxlength="4">
+      </div>
+      <button class="btn btn-primary top-margin" type="submit" ng-disabled="izipayForm.$invalid">Ejecutar</button>
+    </fieldset>
+  </form>
+  <hr>
+  <button class="btn btn-default" ng-disabled="busy" ng-click="closeBatch()">{{closeStage === 0 ? 'Cierre de lote' : (closeStage === 1 ? 'Continuar: reporte de totales' : 'Confirmar cierre')}}</button>
+  <p ng-if="closeStage > 0">Paso {{closeStage}} de 3 aprobado. Verifique la impresión antes de continuar.</p>
+  <p ng-if="busy" role="status">Procesando en el terminal. Espere…</p>
+  <p role="status" class="top-margin">{{message}}</p>
+  <button class="btn btn-default" ng-if="result.print_data" ng-click="print()">Volver a imprimir resultado</button>
+</div>
+<div class="modal-footer"><button class="btn btn-default" ng-disabled="busy" ng-click="close()">Cerrar</button></div>

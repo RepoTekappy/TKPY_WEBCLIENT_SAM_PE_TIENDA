@@ -1,0 +1,76 @@
+
+
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body"   ng-controller="ItemReturnIRSCtrl" ng-init="loadStores()">
+  <p>{{modalOptions.bodyText1}}</p>
+  <table cellpadding=1 cellspacin=1 border=0  with="100%">
+      <tr>
+          <td style='background-color:black;color:white' width="25%" >Folio</td>
+          <td style='background-color:black;color:white'  width="25%">Tipo Documento</td>
+          <td style='background-color:black;color:white'  width="25%">Tienda</td>
+          <td style='background-color:black;color:white'  width="25%">Fecha</td>
+      </tr>
+      <tr>
+        <td>
+          <input style="height:30px;width:100%;padding:center;" type="text"  width="20px"  ng-model="FolioFactOrg" id="FolioFactOrg"/>
+        </td>
+        <td>
+          <select style="height:30px;width:100%;padding:center;" ng-model="TipoDocOrig" id="TipoDocOrig" class="form-control ng-pristine ng-untouched ng-valid ng-not-empty">
+            <option label="01 FACT TAX FREE" value="01 FACT TAX FREE">01 FACT TAX FREE</option>
+            <option label="01 FACT TÍTULO GRAT." value="01 FACT TÍTULO GRAT.">01 FACT TÍTULO GRAT.</option>
+            <option label="01 FACTURA ELECT." value="01 FACTURA ELECT.">01 FACTURA ELECT.</option>
+            <option label="01 FACTURA DE CONT." value="01 FACTURA DE CONT.">01 FACTURA DE CONT.</option>
+            <option label="03 BOLETA VENTA CONT" value="03 BOLETA VENTA CONT">03 BOLETA VENTA CONT</option>
+            <option label="03 BOLETA VENTA E." value="03 BOLETA VENTA E." selected="selected">03 BOLETA VENTA E.</option>
+            <option label="07 NC ELECTRÓNICA" value="07 NC ELECTRÓNICA">07 NC ELECTRÓNICA</option>
+            <option label="07 NC DE CONT." value="07 NC DE CONT.">07 NC DE CONT.</option>
+          </select>
+        </td>
+        <td>
+          <select style="height:30px;width:100%;padding:center;" id="Tienda" name="Tienda" class="form-control" ng-disabled="false" ng-model="Tienda" class="form-control ng-pristine ng-untouched ng-valid ng-not-empty">
+              <option label="002: P02 - Samsonite Plaza Norte" value="2">002: P02 - Samsonite Plaza Norte</option>
+              <option label="010: P10 - Oficina Principal" value="10">010: P10 - Oficina Principal</option>
+              <option label="003: P03 - Samsonite Larcomar" value="3">003: P03 - Samsonite Larcomar</option>
+              <option label="004: P04 - Samsonite Jockey Plaza II" value="4">004: P04 - Samsonite Jockey Plaza II</option>
+              <option label="005: P05 - Samsonite San Miguel" value="5">005: P05 - Samsonite San Miguel</option>
+              <option label="006: P06 - Samsonite Faucett" value="6">006: P06 - Samsonite Faucett</option>
+              <option label="008: P08 - Samsonite Trujillo" value="8">008: P08 - Samsonite Trujillo</option>
+              <option label="011: P11 - Mall del Sur" value="11">011: P11 - Mall del Sur</option>
+              <option label="018: P18 - POP UP ANGAMOS" value="18">018: P18 - POP UP ANGAMOS</option>
+              <option label="015: P15 - Salaverry" value="15">015: P15 - Salaverry</option>
+              <option label="017: P17 - Cusco" value="17">017: P17 - Cusco</option>
+              <option label="PEC: P13 - E-Commerce" value="13">PEC: P13 - E-Commerce</option>
+
+
+          </select>
+        </td>
+        <td>
+          <input style="height:30px;width:100%;padding:center;" type="date" id="start" name="fechaOrig" ng-model="fechaOrig" width="100" 
+            value="{{modalOptions.Date}}"
+            min="2010-01-01" >
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3"><font color="red">{{modalOptions.errorValidacion}}</td>
+        <td align="right"><button type="button" class="btn btn-primary" data-ng-click="modalOptions.buscar(FolioFactOrg,TipoDocOrig,fechaOrig,Tienda);">Buscar</button></td>
+      </tr>
+      <tr>
+        <td colspan="3" ng-bind-html="formattedMessage">
+          <div id="textboxIRS-container">
+            {{modalOptions.ItemsIRS}}
+          </div>
+        </td>
+      </tr>
+  </table>
+  
+    
+   
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button id="continuarBtn" class="btn btn-primary" 
+          data-ng-click="modalOptions.ok();">{{modalOptions.actionButtonText}}</button>
+</div>
