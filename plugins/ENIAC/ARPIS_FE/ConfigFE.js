@@ -543,7 +543,7 @@ ButtonHooksManager.addHandler(['before_navPosTenderUpdateOnly','before_navPosTen
 
 						if(continuar_fact){
 							// VERSION DEL WEBCLIENT
-							var version_wc = 4.1;
+							var version_wc = 4.2;
 							//
 							try{	
 								var reqValidate = {

@@ -1,4 +1,7 @@
-﻿Version 4.1
+﻿Version 4.2
+Se agrega Logica de RPRO9
+
+Version 4.1
 Se agrega correcion en mapeo tabla tender para los medios de pago Nota de Credito
 Control de montos al remover un cliente en la NC
 Ajuste para evitar cambios en cantidades originales en recepciones
