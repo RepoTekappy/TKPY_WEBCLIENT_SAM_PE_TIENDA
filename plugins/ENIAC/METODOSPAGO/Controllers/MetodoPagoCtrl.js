@@ -2811,8 +2811,27 @@ ButtonHooksManager.addHandler(['before_posTenderTake', 'before_posTenderGive'],
 													
 
 												}else if(MetodoPago == "Nota de Crédito"){
-													console.log("ESTOY AQUI");
-													deferred.resolve();
+													//TEKAPPY (17-12-2026): al DAR una Nota de Credito (vuelto/devolucion) el pago se graba con el mismo nombre
+													//que al recibirla (tender_name / card_type_name = "Nota de Crédito"). Sin validaciones nuevas: misma logica.
+													var newTenderNC = ModelService.create('Tender');
+													newTenderNC.given = parseFloat(tender[0].amount);
+													newTenderNC.document_sid = DocumentPersistedData.DocumentInformation.Sid;
+													newTenderNC.tender_type = tender[0].type;
+													newTenderNC.tender_name = MetodoPago;
+													newTenderNC.card_type_name = MetodoPago;
+													ModelService.get('Document', documentParams).then(function (data) {
+														document = data[0];
+														document.addTender(newTenderNC).then(function () {
+															ModelService.get('Document', documentParams).then(function (data) {
+																document = data[0];
+																if ((document.due_amt == 0) && (sessionInfo.preferences.automatically_print_update_balanced_document) == 'true') {
+																	scope.updateDocument(true);
+																} else {
+																	$state.go($state.current, {}, { reload: true });
+																}
+															}, function (error) { NotificationService.addAlert("Cod. 015. " + error, 'Validación'); });
+														}, function (error) { NotificationService.addAlert("Cod. 014. " + error, 'Validación'); });
+													}, function (error) { NotificationService.addAlert("Cod. 013. " + error, 'Validación'); });
 												}else {
 													
 
