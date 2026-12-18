@@ -94,9 +94,12 @@ public sealed class IzipayPrinter
     private bool DrawPage(Graphics g, RectangleF area)
     {
         if (area.Width < 72 || area.Height < 72) throw new InvalidOperationException("Area de impresion demasiado pequena.");
+        // TEKAPPY 18-12-2026: texto en negrita y sin antialias (solo negro puro). En termica el antialias
+        // se imprime como gris tramado y las letras quedan claras.
+        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit;
         float normalSize = Math.Min(8.5f, area.Width / (38f * 0.61f));
-        using (var normal = new Font("Courier New", normalSize, FontStyle.Regular, GraphicsUnit.Point))
-        using (var large = new Font("Courier New", normalSize * 2, FontStyle.Regular, GraphicsUnit.Point))
+        using (var normal = new Font("Courier New", normalSize, FontStyle.Bold, GraphicsUnit.Point))
+        using (var large = new Font("Courier New", normalSize * 2, FontStyle.Bold, GraphicsUnit.Point))
         using (var format = (StringFormat)StringFormat.GenericTypographic.Clone())
         {
             format.FormatFlags |= StringFormatFlags.MeasureTrailingSpaces | StringFormatFlags.NoWrap;

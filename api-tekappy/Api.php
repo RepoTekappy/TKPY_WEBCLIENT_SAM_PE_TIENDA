@@ -12,7 +12,7 @@ class Api extends Rest
     // IZIPAY - IMPRESION DIRECTA EN LA CAJA WINDOWS (sin servicio HTTP).
     // Nombre exacto instalado para la cuenta que ejecuta PHP.
     // Vacio = impresora predeterminada de esa cuenta de Windows.
-    private $_izipayPrinterName = 'EPSON-impresora';
+    private $_izipayPrinterName = 'Star BSC10';
     private $_izipayPaperWidthMm = 80; // Cambiar a 58 para papel de 58 mm.
     private $_izipayLogDir = 'C:/ProgramData/Prism/Izipay/logs';
     private $_izipayTrace = '';
